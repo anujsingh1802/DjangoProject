@@ -1,0 +1,172 @@
+{% load static %} 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anuj Singh Thakur | Portfolio</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+        darkMode: 'class', 
+        theme: {
+            extend: {
+                colors: {
+                    'primary-dark': '#111827',
+                    'secondary-dark': '#1F2937',
+                    'accent': '#38BDF8',
+                },
+            }
+        }
+    }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .transition-all {
+            transition-property: all;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 300ms;
+        }
+        .min-vh-screen {
+            min-height: 100vh;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100 dark:bg-primary-dark text-gray-900 dark:text-gray-100 font-sans min-vh-screen flex flex-col antialiased transition-all">
+
+<nav class="bg-white dark:bg-secondary-dark shadow-lg dark:shadow-xl sticky top-0 z-10 border-b border-gray-200 dark:border-gray-700 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+
+            <a class="text-2xl font-extrabold text-accent hover:text-sky-700 dark:hover:text-white transition-colors" href="{% url 'home' %}">
+                Anuj Singh Thakur
+            </a>
+
+            <div class="flex items-center space-x-4">
+
+                <div class="hidden sm:flex sm:space-x-4">
+                    <a href="{% url 'home' %}" class="px-3 py-2 rounded-lg text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white transition-all">Home</a>
+
+                    <a href="{% url 'project_index' %}" class="px-3 py-2 rounded-lg text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white transition-all">Projects</a>
+
+                    <!-- FIXED CONTACT BUTTON -->
+                    <a href="#contact" class="px-3 py-2 rounded-lg text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white transition-all">Contact</a>
+                </div>
+
+                <!-- Dark Mode Toggle -->
+                <button id="theme-toggle" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-all focus:outline-none focus:ring-2 focus:ring-accent">
+
+                    <svg id="sun-icon" class="h-6 w-6 text-yellow-400 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+
+                    <svg id="moon-icon" class="h-6 w-6 text-gray-600 dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                    </svg>
+
+                </button>
+
+                <button id="menu-button" class="sm:hidden text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white p-2 rounded-lg transition-colors">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                    </svg>
+                </button>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- MOBILE MENU -->
+    <div id="mobile-menu" class="sm:hidden hidden">
+        <div class="px-2 pt-2 pb-3 space-y-1 border-t border-gray-200 dark:border-gray-700">
+
+            <a href="{% url 'home' %}" class="block px-3 py-2 rounded-md text-base font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition-all">Home</a>
+
+            <a href="{% url 'project_index' %}" class="block px-3 py-2 rounded-md text-base font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition-all">Projects</a>
+
+            <!-- FIXED MOBILE CONTACT BUTTON -->
+            <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition-all">Contact</a>
+
+        </div>
+    </div>
+</nav>
+
+<main class="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12">
+    {% block page_content %}
+    {% endblock page_content %}
+</main>
+
+<!-- CONTACT FOOTER -->
+<footer id="contact" class="mt-auto py-8 bg-white dark:bg-secondary-dark border-t border-gray-200 dark:border-gray-700 shadow-inner transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+
+        <span class="text-gray-500 dark:text-gray-400 block">&copy; 2025 Anuj Singh Thakur | Crafted with Precision and Purpose</span>
+
+        <div class="mt-4 flex flex-wrap justify-center space-x-4 sm:space-x-6 text-sm">
+
+            <a href="mailto:anujsingh020206@gmail.com" class="text-accent hover:text-sky-700 dark:hover:text-white transition-colors flex items-center">
+                📧 &nbsp; anujsingh020206@gmail.com
+            </a>
+
+            <a href="tel:+919111465347" class="text-accent hover:text-sky-700 dark:hover:text-white transition-colors flex items-center">
+                📞 &nbsp; +91 91111465347
+            </a>
+
+            <a href="https://www.linkedin.com/in/anuj-singh-thakur18" target="_blank" class="text-accent hover:text-sky-700 dark:hover:text-white transition-colors flex items-center">
+                🔗 &nbsp; LinkedIn Profile
+            </a>
+
+            <a href="https://github.com/anuj-singh-thakur" target="_blank" class="text-accent hover:text-sky-700 dark:hover:text-white transition-colors flex items-center">
+                💻 &nbsp; GitHub Profile
+            </a>
+
+        </div>
+    </div>
+</footer>
+
+
+
+
+<script>
+    const body = document.body;
+    const themeToggle = document.getElementById('theme-toggle');
+
+    const storedTheme = localStorage.getItem('theme');
+    if (storedTheme === 'dark' || (!storedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        body.classList.add('dark');
+    }
+
+    function toggleTheme() {
+        body.classList.toggle('dark');
+        const isDark = body.classList.contains('dark');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    }
+
+    themeToggle.addEventListener('click', toggleTheme);
+
+    const menuButton = document.getElementById('menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    menuButton.addEventListener('click', () => {
+        const isExpanded = menuButton.getAttribute('aria-expanded') === 'true';
+        menuButton.setAttribute('aria-expanded', !isExpanded);
+        mobileMenu.classList.toggle('hidden');
+    });
+
+    const mobileLinks = mobileMenu.querySelectorAll('a');
+    mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            menuButton.setAttribute('aria-expanded', 'false');
+        });
+    });
+</script>
+
+</body>
+</html>

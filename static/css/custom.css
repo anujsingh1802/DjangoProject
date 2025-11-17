@@ -1,0 +1,47 @@
+/* Custom CSS for a Modern Look */
+
+/* Better Font */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa; /* Light subtle background */
+}
+
+/* Custom Hero Section Styling */
+.hero-section {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); /* Blue gradient background */
+    color: white;
+    border-radius: 1rem;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); /* Deep shadow */
+    animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-section .display-3 {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Card Styling */
+.card {
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    border-radius: 0.75rem; /* Rounded corners */
+}
+
+.card:hover {
+    transform: translateY(-5px); /* Lift on hover */
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15) !important;
+}
+
+.card-title {
+    font-weight: 700;
+}
+
+/* Footer Styling */
+.footer {
+    background-color: #212529 !important; /* Dark background */
+    border-top: 3px solid #0d6efd; /* Primary color border */
+    color: #f8f9fa !important;
+}

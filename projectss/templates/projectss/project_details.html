@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block page_content %}
+
+<div class="max-w-6xl mx-auto space-y-10">
+
+    <header class="text-center p-6 bg-white dark:bg-secondary-dark rounded-xl shadow-lg border border-gray-200 dark:border-gray-700">
+        <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white mb-2">{{ project.title }}</h1>
+        <span class="inline-block px-4 py-1 text-sm font-semibold rounded-full bg-accent/20 text-accent dark:bg-accent/10 dark:text-accent">
+            {{ project.technology }}
+        </span>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+
+        <div class="lg:col-span-2">
+            {% if project.image %}
+            <div class="rounded-xl overflow-hidden shadow-2xl border border-gray-300 dark:border-gray-700">
+                <img src="{{ project.image.url }}" class="w-full object-cover" alt="{{ project.title }} Project Image">
+            </div>
+            {% else %}
+            <div class="rounded-xl overflow-hidden shadow-2xl h-96 bg-gray-200 dark:bg-gray-800 flex items-center justify-center border border-gray-300 dark:border-gray-700">
+                <span class="text-xl text-gray-500">Image Coming Soon</span>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="lg:col-span-1 space-y-6">
+            
+            <div class="p-6 bg-white dark:bg-secondary-dark rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 h-full">
+                <h3 class="text-2xl font-bold mb-3 text-accent border-b pb-2 border-gray-200 dark:border-gray-700">📝 Full Description</h3>
+                <p class="text-gray-700 dark:text-gray-300 leading-relaxed">{{ project.description }}</p>
+            </div>
+            
+            <div class="p-6 bg-white dark:bg-secondary-dark rounded-xl shadow-lg border border-gray-200 dark:border-gray-700">
+                <h3 class="text-2xl font-bold mb-3 text-accent border-b pb-2 border-gray-200 dark:border-gray-700">🛠️ Tech Stack</h3>
+                <span class="inline-block px-4 py-2 text-sm font-medium rounded-full bg-green-500 text-white shadow-md">{{ project.technology }}</span>
+            </div>
+
+        </div>
+    </div>
+    
+    <div class="text-center pt-8">
+        <a href="{% url 'project_index' %}" class="inline-flex items-center justify-center px-8 py-3 border border-gray-300 dark:border-gray-600 text-base font-medium rounded-full text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 transition-all shadow-md">
+            ← Back to All Projects
+        </a>
+    </div>
+
+</div>
+{% endblock page_content %}
